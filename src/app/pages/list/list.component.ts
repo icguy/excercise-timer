@@ -1,8 +1,8 @@
 import { Component } from "@angular/core";
-import { MatButtonModule, MatIconButton } from "@angular/material/button";
+import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
-import { Excercise, Store } from "../../infrastructure/store";
 import { RouterLink } from "@angular/router";
+import { Excercise, Store } from "../../shared/store";
 
 @Component({
   selector: 'app-list',

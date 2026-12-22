@@ -1,18 +1,19 @@
-import { Component, computed, DestroyRef, effect, ElementRef, signal } from "@angular/core";
+import { Component, DestroyRef, ElementRef, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { MatIconButton } from "@angular/material/button";
 import { MatIcon } from "@angular/material/icon";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, RouterLink } from "@angular/router";
 import { interval, Subscription } from "rxjs";
-import type { Excercise } from "../../infrastructure/store";
-import { Store } from "../../infrastructure/store";
-import { TimePipe } from "../../infrastructure/time.pipe";
+import { AudioPlayer } from "../../shared/audio-player/audio-player.service";
+import type { Excercise } from "../../shared/store";
+import { Store } from "../../shared/store";
+import { TimePipe } from "../../shared/time.pipe";
+import { MatIconButton } from "@angular/material/button";
 
 @Component({
   selector: 'app-play',
   templateUrl: './play.component.html',
   styleUrls: ['./play.component.scss'],
-  imports: [TimePipe, MatIcon]
+  imports: [TimePipe, MatIcon, RouterLink, MatIconButton]
 })
 export class PlayComponent {
 
@@ -29,6 +30,7 @@ export class PlayComponent {
     private store: Store,
     private destroyRef: DestroyRef,
     private host: ElementRef,
+    private audioPlayer: AudioPlayer,
   ) {
     let id = this.route.snapshot.paramMap.get('id');
     let excercise = this.store.list().find(e => e.id === id);
@@ -61,9 +63,14 @@ export class PlayComponent {
     let newSeconds = this.seconds() - 1;
     if (newSeconds > 0) {
       this.seconds.set(newSeconds);
+      if (newSeconds < 4) {
+        this.audioPlayer.play('beep1.mp3');
+      }
     }
     else {
       // advance to the next interval or round
+      this.audioPlayer.play('beep2.mp3');
+
       let nextIntervalIdx = this.intervalIdx() + 1;
       if (nextIntervalIdx < this.excercise.intervals.length) {
         this.setActive(nextIntervalIdx, this.round());

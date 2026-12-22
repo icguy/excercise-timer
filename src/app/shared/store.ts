@@ -1,4 +1,4 @@
-import { Service } from "@angular/core";
+import { Injectable } from "@angular/core";
 
 export interface Excercise {
   id: string;
@@ -12,7 +12,7 @@ export interface ExcerciseInterval {
   color: string;
 }
 
-@Service()
+@Injectable()
 export class Store {
 
   list(): Excercise[] {
