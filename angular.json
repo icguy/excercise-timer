@@ -35,6 +35,11 @@
           },
           "configurations": {
             "production": {
+              "baseHref": "/excercise-timer/",
+              "outputPath": {
+                "base": "docs",
+                "browser": ""
+              },
               "budgets": [
                 {
                   "type": "initial",
