@@ -1,0 +1,20 @@
+.excercise {
+  border: 1px solid black;
+  padding: .5rem 1rem;
+  margin-bottom: 1rem;
+}
+.top-row {
+  display: flex;
+  align-items: center;
+
+  .name {
+    flex: 1;
+    font-weight: bold;
+  }
+}
+
+.add-button {
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: flex-end;
+}

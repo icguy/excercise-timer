@@ -1,0 +1,8 @@
+<div class="interval">Interval: {{ intervalIdx() + 1 }} / {{ excercise.intervals.length }}</div>
+<div class="round">Round: {{ round() }} / {{ excercise.rounds }}</div>
+<div class="seconds">{{ seconds() | time }}</div>
+<div class="play-button">
+  <button (click)="playing() ? pause() : start()">
+    <mat-icon>{{ playing() ? 'pause' : 'play_arrow' }}</mat-icon>
+  </button>
+</div>

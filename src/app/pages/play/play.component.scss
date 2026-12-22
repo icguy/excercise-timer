@@ -1,0 +1,39 @@
+$buttonSize: 100px;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.interval {
+  line-height: normal;
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+
+.round {
+  margin-bottom: 16px;
+}
+
+.seconds {
+  margin: 1rem 0;
+  font-size: 5rem;
+  line-height: normal;
+}
+
+.play-button {
+  mat-icon {
+    width: $buttonSize;
+    height: $buttonSize;
+    font-size: $buttonSize;
+  }
+
+  button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+  }
+}
