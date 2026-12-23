@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { Subject, switchMap } from "rxjs";
+import { concatMap, Subject } from "rxjs";
 
 @Injectable()
 export class AudioPlayer {
@@ -8,7 +8,7 @@ export class AudioPlayer {
 
   constructor() {
     this.player.pipe(
-      switchMap(audio => new Promise<void>(res => {
+      concatMap(audio => new Promise<void>(res => {
         audio.play();
         audio.addEventListener('ended', () => {
           audio.currentTime = 0;
