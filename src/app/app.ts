@@ -16,7 +16,8 @@ export class App {
     let excercises = [
       {
         id: '1', name: 'Hosszú nyújtás', rounds: 1, intervals: [
-          { color: '#ffaaaa', seconds: 33 }
+          { color: '#aaffaa', seconds: 5 },
+          { color: '#ffaaaa', seconds: 30 },
         ]
       },
       {
