@@ -5,12 +5,7 @@
 </div>
 
 @for(excercise of excercises; track excercise.id) {
-<div class="excercise">
-  <div class="top-row">
-    <div class="name">{{ excercise.name }}</div>
-    <button mat-icon-button [routerLink]="['/', 'play', excercise.id]"><mat-icon>play_arrow</mat-icon></button>
-    <button mat-icon-button><mat-icon>edit</mat-icon></button>
-  </div>
-  <div class="intervals"></div>
-</div>
+<button class="no-style excercise" [routerLink]="['/', 'play', excercise.id]">
+  {{ excercise.name }}
+</button>
 }
