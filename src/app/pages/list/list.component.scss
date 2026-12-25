@@ -1,3 +1,9 @@
+@use '../../../styles/mixins.scss' as *;
+
+:host {
+  @include rootComponent;
+}
+
 .excercise {
   width: 100%;
   border: 1px solid black;
